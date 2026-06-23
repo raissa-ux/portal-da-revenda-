@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Evolução - Portal da Revenda & G30</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#e50914', /* Vermelho esportivo de alta performance */
+                            600: '#b8070f',
+                            700: '#8c050a',
+                            800: '#5f0307',
+                            900: '#330103',
+                        },
+                        darkBg: '#050507',   /* Preto ultra profundo */
+                        darkCard: '#111215', /* Grafite escuro tecnológico */
+                        accent: '#e50914'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #050507;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111215;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2a2c35;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e50914;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-darkCard/90 backdrop-blur-md border-b border-neutral-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="bg-gradient-to-tr from-brand-500 to-neutral-700 p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                <!-- G30 Logo Icon -->
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-extrabold tracking-tight bg-gradient-to-r from-white via-neutral-200 to-brand-500 bg-clip-text text-transparent">G30 INTELIGÊNCIA AUTOMOTIVA</h1>
+                <p class="text-xs text-neutral-400 font-medium">Programa de Aceleração Comercial</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="flex items-center gap-2 bg-brand-500/10 border border-brand-500/30 px-3 py-1.5 rounded-full text-xs font-semibold text-brand-400">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                Parceria Ativa (165 Dias)
+            </span>
+            <div class="text-right hidden sm:block">
+                <p class="text-xs text-neutral-500">CS Responsável</p>
+                <p class="text-sm font-bold text-neutral-200">Raissa Mayra</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN DASHBOARD WRAPPER -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+        
+        <!-- INTRO & SUMMARY BANNER -->
+        <section class="relative bg-gradient-to-br from-darkCard to-[#1a1a20] border border-neutral-800 rounded-3xl p-6 md:p-8 shadow-2xl overflow-hidden">
+            <div class="absolute -right-12 -top-12 w-64 h-64 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -left-12 -bottom-12 w-64 h-64 bg-neutral-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+                <div class="space-y-3 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 bg-brand-500/10 text-brand-400 border border-brand-500/20 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider">
+                        Análise de Performance
+                    </div>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        Paulo Sergio | <span class="text-brand-500 font-black">Portal da Revenda</span>
+                    </h2>
+                    <p class="text-neutral-400 leading-relaxed">
+                        A G30 estruturou a transição da Portal da Revenda do modelo puramente atacadista (PJ/Repasse) para o canal de varejo (PF) de alta margem. Centralizando processos, criando rotinas comerciais e lapidando a produção de conteúdo.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full lg:w-auto">
+                    <div class="bg-darkBg/80 border border-neutral-800 p-4 rounded-2xl text-center min-w-[160px]">
+                        <span class="text-xs text-neutral-500 block mb-1">Lead Principal</span>
+                        <span class="text-xl font-extrabold text-white">Paulo Sergio</span>
+                    </div>
+                    <div class="bg-darkBg/80 border border-neutral-800 p-4 rounded-2xl text-center min-w-[180px]">
+                        <span class="text-xs text-neutral-500 block mb-1">Nível de Consciência</span>
+                        <span class="text-sm font-bold text-brand-500 block mt-1 bg-brand-500/5 py-0.5 rounded-lg border border-brand-500/10">Consciente do Problema</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALERTA CRÍTICO: URGENT ACTION REQUIRED -->
+        <section class="bg-gradient-to-r from-brand-500/10 to-neutral-800/10 border-2 border-brand-500/30 rounded-3xl p-6 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 h-full w-24 bg-gradient-to-l from-brand-500/5 to-transparent pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="bg-brand-500/20 border border-brand-500/30 p-3 rounded-2xl text-brand-500 flex-shrink-0 mt-1 md:mt-0 animate-pulse">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                        </svg>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            Avisos Cruciais da Estratégia G30
+                        </h3>
+                        <p class="text-sm text-neutral-300 leading-relaxed">
+                            Para destravar a conversão do tráfego pago e consolidar a marca no varejo de pessoa física, duas ações urgentes precisam ser adotadas pelo time do Portal da Revenda:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3 pt-2">
+                            <div class="flex items-center gap-2 text-xs bg-darkBg/50 p-2 rounded-lg border border-neutral-800">
+                                <span class="w-2 h-2 rounded-full bg-brand-500"></span>
+                                <span class="text-neutral-200"><strong>Aumentar Postagens Orgânicas:</strong> Mínimo de 10 Stories diários mostrando o dia a dia e estoque.</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-xs bg-darkBg/50 p-2 rounded-lg border border-neutral-800">
+                                <span class="w-2 h-2 rounded-full bg-neutral-400"></span>
+                                <span class="text-neutral-200"><strong>Aparecer nos Vídeos (Inegociável):</strong> Paulo e Daniel precisam vencer a barreira da câmera para gerar confiança.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TWO COLUMN LAYOUT: EVOLUTION vs TEAM/DETAILS -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- LEFT COLUMN: INTERACTIVE TIMELINE & MILESTONES (2/3 width) -->
+            <div class="lg:col-span-2 space-y-6">
+                <div class="bg-darkCard border border-neutral-800 rounded-3xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-neutral-800">
+                        <div class="space-y-1">
+                            <h3 class="text-xl font-bold text-white">Linha do Tempo de Evolução</h3>
+                            <p class="text-xs text-neutral-400">Acompanhe a jornada estrutural da loja com a G30</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="text-xs bg-neutral-800 border border-neutral-700 px-3 py-1 rounded-full text-neutral-300 font-semibold">Hoje: Reunião CS Mensal</span>
+                        </div>
+                    </div>
+
+                    <!-- TIMELINE COMPONENT -->
+                    <div class="relative pl-6 border-l border-neutral-800 space-y-8 my-4">
+                        
+                        <!-- MILESTONE 1 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-brand-500 transition-colors">Vendas & Diagnóstico Comercial Inbound</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">Jan/2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Adesão do cliente ao ecossistema G30. Identificou-se que a loja possuía apenas 1 vendedor e 1 responsável por marketing, com operação voltada 100% para venda atacada (PJ).
+                                </p>
+                                <div class="bg-darkBg/40 border border-neutral-800 p-3 rounded-xl flex items-center justify-between text-xs text-neutral-400">
+                                    <span>Cadência de Atração executada por Renan Biancalana</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MILESTONE 2 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-neutral-400 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-neutral-400 transition-colors">Reunião de Kick-off</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">26 de Janeiro, 2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Introdução da equipe da loja (Paulo, Daniel, Marcos) ao método G30. Apresentado o <strong>Método MAPA</strong> (Ligação primeiro, áudio, vídeo "bolinha"). Mapeado o gargalo de qualificação e agendamentos.
+                                </p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2.5 py-1 rounded-md">Ativação Zenvia</span>
+                                    <span class="text-[10px] bg-neutral-800 text-neutral-300 px-2.5 py-1 rounded-md">Divisão Tripulante/Piloto</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MILESTONE 3 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-brand-500 transition-colors">Mapeamento de Processos (PPL)</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">06 de Fevereiro, 2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Sessão completa avaliando notas de 0 a 10 de processos operacionais e de marketing. Diagnóstico acusou o pilar <strong>Operacional</strong> (preparação de veículos e pós-venda) e comercial (venda online PF) como pontos mais críticos (Notas 0 a 3).
+                                </p>
+                                <div class="bg-brand-500/5 border border-brand-500/20 p-3 rounded-xl text-xs text-brand-400 flex items-center gap-2">
+                                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    Foco inicial de trabalho definido: Comercial & Tráfego para captação PF.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MILESTONE 4 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-neutral-400 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-neutral-400 transition-colors">Sessão Especial: Análise de Instagram</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">20 de Fevereiro, 2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Análise detalhada de perfil feita com Thaís Gonçalves. Pontuado a ausência de vídeos orgânicos nos stories e a importância de aparecer no feed. Plano de ação traçado: Linktree, otimização de bio, destaques limitados a 5 (Contato, Localização, Prova Social, Horário).
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- MILESTONE 5 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-brand-500 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-brand-500 transition-colors">Treinamento de Produção e Edição de Vídeo</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">13 de Abril, 2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Treinamento realizado pelo especialista Thairone Dantas com foco na otimização de criativos de vídeo, roteiros com gatilhos nos primeiros 7 segundos, e implementação de remarketing de provas sociais.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- MILESTONE 6 -->
+                        <div class="relative group">
+                            <!-- Dot -->
+                            <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-neutral-400 border-4 border-darkCard group-hover:scale-125 transition-transform duration-200"></div>
+                            <div class="space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h4 class="text-md font-bold text-white group-hover:text-neutral-400 transition-colors">Acompanhamento de Tráfego e CS</h4>
+                                    <span class="text-xs bg-neutral-800 border border-neutral-700 text-neutral-300 px-2.5 py-0.5 rounded-full font-semibold">Maio - Junho, 2026</span>
+                                </div>
+                                <p class="text-sm text-neutral-400">
+                                    Criação de Dashboards, planos estratégicos para datas comemorativas (Mães, Namorados) e estruturação do fluxo de remarketing. Alinhado templates no G30Hub para otimizar conversas de clientes que preferem não receber ligações.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: CLIENT INFO & HISTORICAL STATUS (1/3 width) -->
+            <div class="space-y-6">
+                <!-- CLIENT DETAILS CARD -->
+                <div class="bg-darkCard border border-neutral-800 rounded-3xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-lg font-bold text-white pb-3 border-b border-neutral-800">Ficha Cadastral do Negócio</h3>
+                    
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">Origem Principal</span>
+                            <span class="text-neutral-200 font-semibold">Marketplace / Inbound</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">Canal Originador</span>
+                            <span class="text-neutral-200 font-semibold">A Virada do Mercado 2026</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">Instagram Loja</span>
+                            <a href="https://raissa-ux.github.io/portaldarevenda/" target="_blank" class="text-brand-500 hover:underline font-semibold flex items-center gap-1">
+                                Ver Site/Insta
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                            </a>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">Contato Fone 1</span>
+                            <span class="text-neutral-200 font-semibold">+55 21 98035-1000</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">Contato Fone 2</span>
+                            <span class="text-neutral-200 font-semibold">+55 21 96532-5286</span>
+                        </div>
+                        <div class="flex justify-between py-1.5 border-b border-neutral-800/60">
+                            <span class="text-neutral-400">E-mail Comercial</span>
+                            <span class="text-neutral-200 font-semibold text-xs">portaldarevenda@hotmail.com</span>
+                        </div>
+                        <div class="flex justify-between py-1.5">
+                            <span class="text-neutral-400">Estoque Inicial</span>
+                            <span class="text-brand-500 font-bold">10 Carros (Vendas: ~10/mês)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STORE TEAM members -->
+                <div class="bg-darkCard border border-neutral-800 rounded-3xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-lg font-bold text-white pb-3 border-b border-neutral-800">Equipe Portal da Revenda</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 bg-darkBg/60 p-3 rounded-2xl border border-neutral-800">
+                            <div class="w-10 h-10 rounded-full bg-brand-500/10 border border-brand-500/30 flex items-center justify-center text-brand-500 font-bold text-sm">PS</div>
+                            <div>
+                                <p class="text-sm font-bold text-neutral-200">Paulo Sérgio</p>
+                                <p class="text-xs text-neutral-400">Proprietário / Sócio</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-darkBg/60 p-3 rounded-2xl border border-neutral-800">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 font-bold text-sm">CA</div>
+                            <div>
+                                <p class="text-sm font-bold text-neutral-200">Cassia</p>
+                                <p class="text-xs text-neutral-400">Gerente Comercial</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-darkBg/60 p-3 rounded-2xl border border-neutral-800">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 font-bold text-sm">DC</div>
+                            <div>
+                                <p class="text-sm font-bold text-neutral-200">Daniel Calhau</p>
+                                <p class="text-xs text-neutral-400">Consultor de Vendas</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 bg-darkBg/60 p-3 rounded-2xl border border-neutral-800">
+                            <div class="w-10 h-10 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center text-neutral-300 font-bold text-sm">MA</div>
+                            <div>
+                                <p class="text-sm font-bold text-neutral-200">Marco Antônio Aliance</p>
+                                <p class="text-xs text-neutral-400">Marketing e Tráfego Pago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HISTORICAL ACTIVITIES CHART SUMMARY -->
+                <div class="bg-darkCard border border-neutral-800 rounded-3xl p-6 shadow-xl space-y-4">
+                    <h3 class="text-lg font-bold text-white pb-3 border-b border-neutral-800">Atividades Pipedrive G30</h3>
+                    <div class="h-44 flex items-center justify-center relative">
+                        <canvas id="activitiesChart"></canvas>
+                    </div>
+                    <div class="text-[10px] text-neutral-400 text-center mt-2">
+                        Total de interações de Onboarding: 61 atividades catalogadas
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PPL PROCESS DIAGNOSTIC ANALYSIS (INTERACTIVE CHART) -->
+        <section class="bg-darkCard border border-neutral-800 rounded-3xl p-6 lg:p-8 shadow-xl space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-neutral-800">
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1 bg-brand-500/10 text-brand-400 border border-brand-500/20 px-2 py-0.5 rounded-full text-xs font-semibold">
+                        PPL - Plano de Prioridade da Loja
+                    </div>
+                    <h3 class="text-2xl font-bold text-white">Análise Comparativa de Processos</h3>
+                    <p class="text-sm text-slate-400">Notas de diagnóstico atribuídas no início do programa vs. Meta de evolução</p>
+                </div>
+                <div class="flex items-center gap-4 text-xs font-medium text-slate-300">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded bg-neutral-500"></span>
+                        Diagnóstico Inicial
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded bg-brand-500"></span>
+                        Meta/Estado Almejado
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHART & DETAILED METRIC BLOCK -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Chart (Left 7 Columns) -->
+                <div class="lg:col-span-7 h-80 relative">
+                    <canvas id="pplChart"></canvas>
+                </div>
+
+                <!-- Stats Details (Right 5 Columns) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <h4 class="text-sm font-semibold text-neutral-300 uppercase tracking-wide">Foco dos Planos de Ação G30:</h4>
+                    
+                    <div class="space-y-3">
+                        <div class="p-3 bg-darkBg/60 border border-neutral-800 rounded-2xl space-y-1">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-neutral-300">Atendimento Presencial</span>
+                                <span class="text-white">10 / 10 (Impecável)</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-neutral-500 h-full w-full"></div>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Processo comercial sob gestão direta de Daniel Calhau. Excelente engajamento e conversão física.</p>
+                        </div>
+
+                        <div class="p-3 bg-darkBg/60 border border-neutral-800 rounded-2xl space-y-1">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-brand-500">Produção de Prova Social</span>
+                                <span class="text-white">Fevereiro: Nota 0 ➔ Meta: 8</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-brand-500 h-full w-[80%]"></div>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Zero gravações de clientes felizes. Foco em captar momentos de negociação reais.</p>
+                        </div>
+
+                        <div class="p-3 bg-darkBg/60 border border-neutral-800 rounded-2xl space-y-1">
+                            <div class="flex justify-between text-xs font-bold">
+                                <span class="text-brand-500">Venda Online Pessoa Física</span>
+                                <span class="text-white">Fevereiro: Nota 0 ➔ Meta: 7</span>
+                            </div>
+                            <div class="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-brand-500 h-full w-[70%]"></div>
+                            </div>
+                            <p class="text-[11px] text-neutral-400">Estruturação de funis digitais para escoamento do estoque das locadoras no varejo.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- COMPREHENSIVE ROADMAP & NEXT STEPS CHECKLIST -->
+        <section class="bg-darkCard border border-neutral-800 rounded-3xl p-6 lg:p-8 shadow-xl space-y-6">
+            <div class="space-y-1 pb-4 border-b border-neutral-800">
+                <h3 class="text-2xl font-bold text-white">Plano de Sucessão e Próximos Passos</h3>
+                <p class="text-sm text-slate-400">Acompanhamento de obrigações acordadas nas últimas reuniões de CS com Raissa Mayra</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- PILAR 1: INSTAGRAM E TRÁFEGO -->
+                <div class="bg-darkBg/60 border border-neutral-800 p-5 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="bg-brand-500/10 p-2 rounded-xl text-brand-400 border border-brand-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-white">1. Produção de Mídia</h4>
+                    </div>
+                    
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" checked class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" disabled>
+                            <span>Otimizar Biografia e Destaques do Instagram (Feito)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" checked class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" disabled>
+                            <span>Configurar Linktree corporativo direcionado (Feito)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" id="chkStories" class="mt-0.5 rounded border-brand-500/50 bg-neutral-800 text-brand-600 focus:ring-brand-500" onclick="updateTaskProgress()">
+                            <span class="text-brand-400"><strong>Postar +10 Stories por dia</strong> demonstrando rotina e carros (Urgente)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- PILAR 2: APARECER EM VÍDEO -->
+                <div class="bg-darkBg/60 border border-neutral-800 p-5 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="bg-brand-500/10 p-2 rounded-xl text-brand-400 border border-brand-500/20">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-white">2. Vídeo & Humanização</h4>
+                    </div>
+
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" checked class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" disabled>
+                            <span>Comprar microfone de lapela profissional (Feito)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" id="chkVideos" class="mt-0.5 rounded border-brand-500/50 bg-neutral-800 text-brand-600 focus:ring-brand-500" onclick="updateTaskProgress()">
+                            <span class="text-brand-400"><strong>Paulo e Daniel aparecerem nos vídeos</strong> do Feed (Inegociável)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" id="chkSocialProof" class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" onclick="updateTaskProgress()">
+                            <span>Gravar depoimento do cliente final focado em 3 perguntas comerciais</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- PILAR 3: COMERCIAL & TRÁFEGO -->
+                <div class="bg-darkBg/60 border border-neutral-800 p-5 rounded-2xl space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="bg-neutral-800 p-2 rounded-xl text-neutral-300">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        </div>
+                        <h4 class="font-bold text-white">3. Planejamento Geral</h4>
+                    </div>
+
+                    <ul class="space-y-3 text-xs text-slate-300">
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" checked class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" disabled>
+                            <span>Criar cronograma de anúncios por modelo de carro (Feito)</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" id="chkLive" class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" onclick="updateTaskProgress()">
+                            <span>Testar primeira Live comercial de 15 min no sábado</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <input type="checkbox" id="chkRemarketing" class="mt-0.5 rounded border-neutral-700 bg-neutral-800 text-brand-600 focus:ring-brand-500" onclick="updateTaskProgress()">
+                            <span>Configurar campanhas de remarketing focado nas provas sociais</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Task Progress Indicator -->
+            <div class="bg-darkBg/60 border border-neutral-800 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="space-y-1 text-center sm:text-left">
+                    <p class="text-sm font-bold text-white">Progresso de Próximas Metas Estipuladas</p>
+                    <p class="text-xs text-slate-400">Complete as tarefas recomendadas acima para aumentar o score comercial</p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <div class="w-full sm:w-48 bg-neutral-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="taskProgressBar" class="bg-gradient-to-r from-brand-500 to-neutral-500 h-full w-[50%] transition-all duration-300"></div>
+                    </div>
+                    <span id="taskProgressTxt" class="text-sm font-bold text-neutral-200">5/10 Concluídas</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE RECONHECIMENTO DA PARCERIA G30 & PORTAL DA REVENDA -->
+        <section class="bg-gradient-to-r from-darkCard to-[#1a0507] border border-brand-500/20 rounded-3xl p-6 lg:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -right-12 -bottom-12 w-48 h-48 bg-brand-500/5 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 bg-brand-500/10 text-brand-500 border border-brand-500/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path></svg>
+                        Parceria de Sucesso G30
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-white">Evolução que Inspira: Parabéns pelo Progresso!</h3>
+                    <p class="text-sm text-neutral-300 leading-relaxed max-w-4xl">
+                        O progresso conquistado pelo time do <strong>Portal da Revenda</strong> é a prova viva de que a mentalidade correta unida ao método G30 gera resultados exponenciais. Parabenizamos o <strong>Paulo Sérgio</strong>, a <strong>Cassia</strong>, o <strong>Daniel Calhau</strong> e o <strong>Marco Antônio</strong> pela resiliência e foco ao longo desses 165 dias de parceria. Sair do zero no mercado de varejo pessoa física (PF), criar rotinas completas de agendamento presencial com atendimento nível 10 e se propor a quebrar barreiras na produção de conteúdo representa um marco fantástico para o negócio. Continuaremos acelerando juntos rumo ao próximo nível!
+                    </p>
+                </div>
+                <div class="flex-shrink-0 text-center md:text-right bg-brand-500/5 border border-brand-500/10 p-4 rounded-2xl">
+                    <span class="text-4xl block mb-1">🏆</span>
+                    <span class="text-xs font-bold text-neutral-300 block">Performance Comercial</span>
+                    <span class="text-[10px] text-brand-500 font-extrabold tracking-widest uppercase">G30 Aprovado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER SUMMARY & NOTES -->
+        <footer class="bg-darkCard border border-neutral-800 rounded-3xl p-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-500">
+            <p>© 2026 G30 Inteligência Automotiva. Todos os direitos reservados.</p>
+            <p>Última sincronização com Pipedrive realizada hoje às 14:34</p>
+        </footer>
+
+    </main>
+
+    <!-- INLINE JAVASCRIPT FOR DYNAMIC CHARTS AND INTERACTIVITY -->
+    <script>
+        // Data derived from user request activities
+        const activitiesData = {
+            labels: ['Ligar', 'Onboarding (CS)', 'Acomp. Semanal', 'PPL (CS)', 'Cadência (Lig/Wpp)', 'Reunião CS', 'Outros'],
+            datasets: [{
+                data: [35, 8, 6, 3, 4, 1, 4],
+                backgroundColor: [
+                    '#e50914', // Ligar (Vibrant Red)
+                    '#8c050a', // Onboarding (Dark Red)
+                    '#4b5563', // Acomp. Semanal (Gray)
+                    '#111215', // PPL (Dark Graphite)
+                    '#b8070f', // Cadência (Medium Red)
+                    '#9ca3af', // Reunião CS (Silver Gray)
+                    '#1f2937'  // Outros (Charcoal)
+                ],
+                borderWidth: 0
+            }]
+        };
+
+        // Initialize Activity Breakdown Chart
+        const ctxActivities = document.getElementById('activitiesChart').getContext('2d');
+        new Chart(ctxActivities, {
+            type: 'doughnut',
+            data: activitiesData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false // Kept hidden for neat card UI layout
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                let value = context.parsed || 0;
+                                return ` ${label}: ${value} atividades`;
+                            }
+                        }
+                    }
+                },
+                cutout: '75%'
+            }
+        });
+
+        // Initialize PPL Radar Comparison Chart with High Tech Red/Gray tones
+        const pplData = {
+            labels: [
+                'Atend. Presencial',
+                'Tráfego Ads',
+                'Instagram Postings',
+                'Campanha Tráfego',
+                'Vídeos Prova Social',
+                'Metas Comerciais',
+                'Venda Online PF'
+            ],
+            datasets: [
+                {
+                    label: 'Diagnóstico Inicial (Fev/2026)',
+                    data: [10, 8, 7, 6, 0, 0, 0],
+                    backgroundColor: 'rgba(156, 163, 175, 0.1)',
+                    borderColor: '#9ca3af',
+                    pointBackgroundColor: '#9ca3af',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#9ca3af',
+                    borderWidth: 2
+                },
+                {
+                    label: 'Meta Próxima Sessão (G30 Target)',
+                    data: [10, 9, 10, 8, 8, 7, 7],
+                    backgroundColor: 'rgba(229, 9, 20, 0.15)',
+                    borderColor: '#e50914',
+                    pointBackgroundColor: '#e50914',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#e50914',
+                    borderWidth: 2
+                }
+            ]
+        };
+
+        const ctxPPL = document.getElementById('pplChart').getContext('2d');
+        new Chart(ctxPPL, {
+            type: 'radar',
+            data: pplData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        grid: {
+                            color: 'rgba(255, 255, 255, 0.1)'
+                        },
+                        pointLabels: {
+                            color: '#9ca3af',
+                            font: {
+                                size: 10,
+                                family: 'Plus Jakarta Sans'
+                            }
+                        },
+                        ticks: {
+                            color: '#4b5563',
+                            backdropColor: 'transparent',
+                            font: {
+                                size: 9
+                            },
+                            stepSize: 2,
+                            max: 10
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false // Customize legend inside card instead
+                    }
+                }
+            }
+        });
+
+        // Interactive Checklist Progression Tracker
+        function updateTaskProgress() {
+            // Count predefined done tasks (static true checkboxes) plus dynamic interactive ones
+            const totalTasks = 10;
+            let doneTasks = 5; // 5 are static checkmarks
+
+            const ids = ['chkStories', 'chkVideos', 'chkSocialProof', 'chkLive', 'chkRemarketing'];
+            ids.forEach(id => {
+                if(document.getElementById(id).checked) {
+                    doneTasks++;
+                }
+            });
+
+            const percent = (doneTasks / totalTasks) * 100;
+            const bar = document.getElementById('taskProgressBar');
+            const txt = document.getElementById('taskProgressTxt');
+
+            bar.style.width = `${percent}%`;
+            txt.innerText = `${doneTasks}/${totalTasks} Concluídas`;
+        }
+
+        // Initialize progress tracker state
+        updateTaskProgress();
+    </script>
+</body>
+</html>
